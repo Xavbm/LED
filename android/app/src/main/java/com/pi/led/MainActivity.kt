@@ -1,36 +1,69 @@
 package com.pi.led
 
+import android.content.Context
 import android.graphics.PorterDuff
 import android.os.Bundle
-import android.view.TextureView
-import android.widget.TextView
+import android.view.Gravity
+import android.view.LayoutInflater
+import android.widget.LinearLayout
+import android.widget.PopupWindow
 import androidx.appcompat.app.AppCompatActivity
 import com.madrapps.pikolo.listeners.SimpleColorSelectionListener
 import io.ktor.client.HttpClient
 import io.ktor.client.request.get
 import io.ktor.client.request.post
-import io.ktor.utils.io.streams.asOutput
 import kotlinx.android.synthetic.main.activity_main.*
-import kotlinx.coroutines.*
-import java.io.IOException
-import java.lang.Exception
-import java.lang.Thread.sleep
-import java.net.ConnectException
-import java.util.concurrent.TimeUnit
+import kotlinx.android.synthetic.main.popup_view.view.*
+import kotlinx.coroutines.GlobalScope
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 
 class MainActivity : AppCompatActivity() {
 
     private var END_POINT = "http://192.168.0."
-    private var ENDING_NUMBER = "123"
+    private lateinit var ENDING_NUMBER : String
     private val client = HttpClient()
     private var _connected = false
-
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        ENDING_NUMBER = getIpEndSharedPref()?: "1"
         ending_ip_address.setText(ENDING_NUMBER)
+
+        ip_result.setOnClickListener {
+            val inflater:LayoutInflater = getSystemService(Context.LAYOUT_INFLATER_SERVICE) as LayoutInflater
+            val view = inflater.inflate(R.layout.popup_view,null)
+            val bt = view.bt_popup
+            val et = view.et_popup
+
+            val popupWindow = PopupWindow(
+                view, // Custom view to show in popup window
+                LinearLayout.LayoutParams.WRAP_CONTENT, // Width of popup window
+                LinearLayout.LayoutParams.WRAP_CONTENT // Window height
+            )
+            popupWindow.showAtLocation(main_layout, Gravity.CENTER,0,0)
+
+            popupWindow.setFocusable(true);
+            popupWindow.update();
+
+            et.setText(ENDING_NUMBER)
+
+            bt.setOnClickListener {
+                try {
+                    ENDING_NUMBER = et.text.toString()
+                    ending_ip_address.text = ENDING_NUMBER
+                    GlobalScope.launch {
+                        testServer()
+                    }
+                } catch (e: Exception){
+                    ip_result.text = getString(R.string.ip_address_not_connected)
+                    ip_result.setTextColor(getColor(R.color.server_not_connected))
+                }
+                popupWindow.dismiss()
+            }
+        }
 
         GlobalScope.launch {
             testServer()
@@ -72,6 +105,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private suspend fun testServer() {
+        setIpEndSharedPref()
         try {
             val result = client.get<String>("$END_POINT$ENDING_NUMBER/"){
                 withTimeout(3000){
@@ -85,11 +119,24 @@ class MainActivity : AppCompatActivity() {
                 ip_result.setTextColor(getColor(R.color.server_connected))
                 ENDING_NUMBER = ending_ip_address.text.toString()
                 _connected = true
+
             }
         }  catch (e: Exception){
             ip_result.text = getString(R.string.ip_address_not_connected)
             ip_result.setTextColor(getColor(R.color.server_not_connected))
         }
+    }
 
+    private fun setIpEndSharedPref(){
+        val sharedPref = this.getPreferences(Context.MODE_PRIVATE) ?: return
+        with (sharedPref.edit()) {
+            putString(getString(R.string.shared_pref_id_end), ENDING_NUMBER)
+            commit()
+        }
+    }
+
+    private fun getIpEndSharedPref(): String?{
+        val sharedPref = this.getPreferences(Context.MODE_PRIVATE)
+        return sharedPref.getString(getString(R.string.shared_pref_id_end), "1")
     }
 }
