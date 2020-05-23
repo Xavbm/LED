@@ -13,7 +13,9 @@ import io.ktor.utils.io.streams.asOutput
 import kotlinx.android.synthetic.main.activity_main.*
 import kotlinx.coroutines.*
 import java.io.IOException
+import java.lang.Exception
 import java.lang.Thread.sleep
+import java.net.ConnectException
 import java.util.concurrent.TimeUnit
 
 class MainActivity : AppCompatActivity() {
@@ -21,6 +23,7 @@ class MainActivity : AppCompatActivity() {
     private var END_POINT = "http://192.168.0."
     private var ENDING_NUMBER = "123"
     private val client = HttpClient()
+    private var _connected = false
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -34,38 +37,59 @@ class MainActivity : AppCompatActivity() {
         }
 
         button_open_all.setOnClickListener {
-
+            if(_connected){
+                GlobalScope.launch {
+                    client.get<String>(
+                        "$END_POINT$ENDING_NUMBER/all/open"
+                    )
+                }
+            }
         }
 
         button_close_all.setOnClickListener {
-
+            if(_connected){
+                GlobalScope.launch {
+                    client.get<String>(
+                        "$END_POINT$ENDING_NUMBER/all/close"
+                    )
+                }
+            }
         }
 
         colorPicker.setColorSelectionListener(object : SimpleColorSelectionListener() {
             override fun onColorSelected(color: Int) { // Do whatever you want with the color
                 imageView.background.setColorFilter(color, PorterDuff.Mode.MULTIPLY)
                 val colorHexa = String.format("#%06X",0xFFFFFF and color).trimStart('#')
-                GlobalScope.launch {
-                    client.post<String>(
-                        "$END_POINT$ENDING_NUMBER/all/color?color=$colorHexa"
-                    )
+                if(_connected){
+                    GlobalScope.launch {
+                        client.post<String>(
+                            "$END_POINT$ENDING_NUMBER/all/color?color=$colorHexa"
+                        )
+                    }
                 }
             }
         })
     }
 
     private suspend fun testServer() {
-        val result = client.get<String>("$END_POINT$ENDING_NUMBER/"){
-            withTimeout(3000){
-                ip_result.text = getString(R.string.ip_address_not_connected)
-                ip_result.setTextColor(getColor(R.color.server_not_connected))
+        try {
+            val result = client.get<String>("$END_POINT$ENDING_NUMBER/"){
+                withTimeout(3000){
+                    ip_result.text = getString(R.string.ip_address_not_connected)
+                    ip_result.setTextColor(getColor(R.color.server_not_connected))
+                }
             }
+
+            if(result == "Hello Led God") {
+                ip_result.text = getString(R.string.ip_address_connected)
+                ip_result.setTextColor(getColor(R.color.server_connected))
+                ENDING_NUMBER = ending_ip_address.text.toString()
+                _connected = true
+            }
+        }  catch (e: Exception){
+            ip_result.text = getString(R.string.ip_address_not_connected)
+            ip_result.setTextColor(getColor(R.color.server_not_connected))
         }
 
-        if(result == "Hello Led God") {
-            ip_result.text = getString(R.string.ip_address_connected)
-            ip_result.setTextColor(getColor(R.color.server_connected))
-            ENDING_NUMBER = ending_ip_address.text.toString()
-        }
     }
 }

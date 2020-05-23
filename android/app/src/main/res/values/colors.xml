@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="colorPrimary">#ffffff</color>
-    <color name="colorPrimaryDark">#979797</color>
+    <color name="colorPrimaryDark">#FFFFFF</color>
     <color name="colorAccent">#0038C5</color>
     <color name="actionBarTextColor">#000000</color>
     <color name="server_connected">#00BA00</color>
