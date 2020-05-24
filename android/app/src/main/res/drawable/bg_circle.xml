@@ -10,6 +10,6 @@
 
     <stroke
         android:width="10dp"
-        android:color="#888888" />
+        android:color="#ffffff" />
 
 </shape>

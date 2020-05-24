@@ -29,6 +29,8 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        imageView.background.setColorFilter(-8553094, PorterDuff.Mode.MULTIPLY)
+
         ENDING_NUMBER = getIpEndSharedPref()?: "1"
         ending_ip_address.setText(ENDING_NUMBER)
 
@@ -76,6 +78,7 @@ class MainActivity : AppCompatActivity() {
                         "$END_POINT$ENDING_NUMBER/all/open"
                     )
                 }
+                imageView.background.setColorFilter(-1, PorterDuff.Mode.MULTIPLY)
             }
         }
 
@@ -86,12 +89,14 @@ class MainActivity : AppCompatActivity() {
                         "$END_POINT$ENDING_NUMBER/all/close"
                     )
                 }
+                imageView.background.setColorFilter(-16777216, PorterDuff.Mode.MULTIPLY)
             }
         }
 
         colorPicker.setColorSelectionListener(object : SimpleColorSelectionListener() {
             override fun onColorSelected(color: Int) { // Do whatever you want with the color
                 imageView.background.setColorFilter(color, PorterDuff.Mode.MULTIPLY)
+                print(color)
                 val colorHexa = String.format("#%06X",0xFFFFFF and color).trimStart('#')
                 if(_connected){
                     GlobalScope.launch {
