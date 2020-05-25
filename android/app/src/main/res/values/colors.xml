@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#ffffff</color>
+    <color name="colorPrimaryDark">#FFFFFF</color>
+    <color name="colorAccent">#B70000</color>
+    <color name="actionBarTextColor">#000000</color>
+    <color name="server_connected">#00BA00</color>
+    <color name="server_not_connected">#B50000</color>
+</resources>
