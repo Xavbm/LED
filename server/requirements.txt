@@ -12,3 +12,9 @@ requests==2.23.0
 sysv-ipc==1.0.1
 urllib3==1.25.9
 Werkzeug==1.0.1
+Adafruit-Blinka==4.8.1
+Adafruit-PlatformDetect==2.11.1
+Adafruit-PureIO==1.1.5
+Adafruit-circuitpython-neopixel
+rpi_ws281x
+pyftdi==0.51.2
