@@ -14,12 +14,12 @@ def getAll():
 
 @app.route('/all/open', methods=['GET'])
 def openAll():
-    pixels[20] = (255,255,255)
+    pixels.fill((255,255,255))
     return 'Hello, World!'
 
 @app.route('/all/close', methods=['GET'])
 def closeAll():
-    pixels.fill((0,0,55))
+    pixels.fill((0,0,0))
     return 'Hello, World!'
 
 @app.route('/all/color', methods=['GET','POST'])
