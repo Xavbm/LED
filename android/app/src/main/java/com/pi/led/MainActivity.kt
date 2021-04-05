@@ -67,10 +67,12 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Test server on APP's opening
         GlobalScope.launch {
             testServer()
         }
 
+        // Button OPEN lights
         button_open_all.setOnClickListener {
             if(_connected){
                 GlobalScope.launch {
@@ -82,6 +84,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Button CLOSE lights
         button_close_all.setOnClickListener {
             if(_connected){
                 GlobalScope.launch {
@@ -93,6 +96,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Set color with ColorPicker
         colorPicker.setColorSelectionListener(object : SimpleColorSelectionListener() {
             override fun onColorSelected(color: Int) { // Do whatever you want with the color
                 imageView.background.setColorFilter(color, PorterDuff.Mode.MULTIPLY)
@@ -109,6 +113,7 @@ class MainActivity : AppCompatActivity() {
         })
     }
 
+    // Test connection on server
     private suspend fun testServer() {
         setIpEndSharedPref()
         try {
@@ -132,6 +137,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // Saved IP in memory
     private fun setIpEndSharedPref(){
         val sharedPref = this.getPreferences(Context.MODE_PRIVATE) ?: return
         with (sharedPref.edit()) {

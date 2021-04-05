@@ -1,0 +1,7 @@
+version: '3.9'
+services:
+  led:
+    build: .
+    restart: on-failure
+    ports:
+      - "80:80"
