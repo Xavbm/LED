@@ -2,7 +2,7 @@
     <string name="app_name">Led</string>
     <string name="btn_open_all">Open all lights</string>
     <string name="btn_close_all">Close all lights</string>
-    <string name="ip_address">192.168.0.</string>
+    <string name="ip_address">192.168.1.</string>
     <string name="ip_address_connected">Connected</string>
     <string name="ip_address_not_connected">Not connected</string>
     <string name="ip_address_ending">1</string>
