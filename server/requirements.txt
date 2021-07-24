@@ -18,4 +18,8 @@ Adafruit-PureIO==1.1.5
 Adafruit-circuitpython-neopixel
 rpi_ws281x
 pyftdi==0.51.2
+<<<<<<< HEAD
 RPi.GPIO==0.7.0
+=======
+RPi.GPIO
+>>>>>>> 09fcdd203928979bee860db6e8ab59ff09aaf630

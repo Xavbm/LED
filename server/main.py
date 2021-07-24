@@ -6,7 +6,7 @@ import time
 
 app = Flask(__name__)
 
-pixels = neopixel.NeoPixel(board.D18, 55)
+pixels = neopixel.NeoPixel(board.D18, 60)
 
 @app.route('/', methods=['GET'])
 def getAll():
