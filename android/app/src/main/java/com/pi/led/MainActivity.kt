@@ -20,7 +20,7 @@ import kotlinx.coroutines.withTimeout
 
 class MainActivity : AppCompatActivity() {
 
-    private var END_POINT = "http://192.168.0."
+    private var END_POINT = "http://192.168.1."
     private lateinit var ENDING_NUMBER : String
     private val client = HttpClient()
     private var _connected = false
